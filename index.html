@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Outfit Contest - Voting System</title>
+    <style>
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-cream-50: rgba(252, 252, 249, 1);
+            --color-cream-100: rgba(255, 255, 253, 1);
+            --color-gray-200: rgba(245, 245, 245, 1);
+            --color-gray-300: rgba(167, 169, 169, 1);
+            --color-slate-500: rgba(98, 108, 113, 1);
+            --color-charcoal-700: rgba(31, 33, 33, 1);
+            --color-teal-500: rgba(33, 128, 141, 1);
+            --color-teal-600: rgba(29, 116, 128, 1);
+            --color-red-500: rgba(192, 21, 47, 1);
+            --color-orange-500: rgba(168, 75, 47, 1);
+            
+            --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family-base);
+            background-color: var(--color-cream-50);
+            color: var(--color-charcoal-700);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-20);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: var(--space-32);
+            border-bottom: 2px solid var(--color-teal-500);
+            padding-bottom: var(--space-20);
+        }
+
+        h1 {
+            margin: 0 0 var(--space-8) 0;
+            font-size: var(--font-size-3xl);
+            color: var(--color-teal-600);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .subtitle {
+            color: var(--color-slate-500);
+            font-size: var(--font-size-lg);
+            margin: 0;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-24);
+            margin-bottom: var(--space-32);
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section {
+            background: var(--color-cream-100);
+            border-radius: var(--radius-base);
+            padding: var(--space-20);
+            box-shadow: var(--shadow-md);
+        }
+
+        .section h2 {
+            margin: 0 0 var(--space-16) 0;
+            font-size: var(--font-size-2xl);
+            color: var(--color-charcoal-700);
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: var(--space-16);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: var(--space-8);
+            color: var(--color-charcoal-700);
+            font-size: var(--font-size-base);
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: var(--space-12);
+            border: 1px solid var(--color-gray-300);
+            border-radius: var(--radius-base);
+            font-family: var(--font-family-base);
+            font-size: var(--font-size-base);
+            color: var(--color-charcoal-700);
+            background-color: var(--color-white);
+            transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: 2px solid var(--color-teal-500);
+            outline-offset: 2px;
+            border-color: var(--color-teal-500);
+        }
+
+        button {
+            display: inline-block;
+            padding: var(--space-12) var(--space-20);
+            background-color: var(--color-teal-500);
+            color: var(--color-white);
+            border: none;
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: var(--color-teal-600);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .outfit-option {
+            background: var(--color-white);
+            border: 2px solid var(--color-gray-200);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            margin-bottom: var(--space-12);
+            cursor: pointer;
+            transition: all 150ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .outfit-option:hover {
+            border-color: var(--color-teal-500);
+            box-shadow: var(--shadow-md);
+        }
+
+        .outfit-option input[type="radio"] {
+            margin-right: var(--space-12);
+            cursor: pointer;
+        }
+
+        .outfit-option label {
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+
+        .outfit-option.selected {
+            background-color: rgba(33, 128, 141, 0.08);
+            border-color: var(--color-teal-500);
+        }
+
+        .results-container {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .result-item {
+            margin-bottom: var(--space-20);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-8);
+        }
+
+        .outfit-name {
+            font-weight: 600;
+            color: var(--color-charcoal-700);
+            font-size: var(--font-size-lg);
+        }
+
+        .vote-count {
+            background-color: var(--color-teal-500);
+            color: var(--color-white);
+            padding: var(--space-8) var(--space-12);
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: var(--font-size-base);
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 24px;
+            background-color: var(--color-gray-200);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-teal-500), var(--color-teal-600));
+            transition: width 300ms cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: var(--space-8);
+            color: var(--color-white);
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--space-32);
+            color: var(--color-slate-500);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-16);
+            margin-bottom: var(--space-24);
+        }
+
+        .stat-card {
+            background: var(--color-white);
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            text-align: center;
+            border: 1px solid var(--color-gray-200);
+        }
+
+        .stat-value {
+            font-size: var(--font-size-2xl);
+            font-weight: 600;
+            color: var(--color-teal-500);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--color-slate-500);
+            margin-top: 4px;
+        }
+
+        .success-message {
+            background-color: rgba(33, 128, 141, 0.1);
+            border-left: 4px solid var(--color-teal-500);
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            color: var(--color-teal-600);
+            margin-bottom: var(--space-16);
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 300ms ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .refresh-btn {
+            background-color: var(--color-slate-500);
+            margin-top: var(--space-16);
+            font-size: 12px;
+        }
+
+        .refresh-btn:hover {
+            background-color: var(--color-charcoal-700);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏆 Best Outfit Contest</h1>
+            <p class="subtitle">Vote for your favorite outfit</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Registration Section -->
+            <div class="section">
+                <h2>Register Outfit</h2>
+                <div class="success-message" id="registrationSuccess">
+                    ✓ Outfit registered successfully!
+                </div>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label class="form-label" for="voterName">Your Name</label>
+                        <input type="text" id="voterName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="outfitTitle">Outfit Title</label>
+                        <input type="text" id="outfitTitle" placeholder="e.g., Summer Vibes" required>
+                    </div>
+                    <button type="submit">Register Outfit</button>
+                </form>
+            </div>
+
+            <!-- Voting Section -->
+            <div class="section">
+                <h2>Cast Your Vote</h2>
+                <div class="success-message" id="votingSuccess">
+                    ✓ Vote submitted successfully!
+                </div>
+                <form id="votingForm">
+                    <div id="outfitsList"></div>
+                    <button type="submit" id="voteBtn" disabled>Submit Vote</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Live Results Dashboard -->
+        <div class="section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-16);">
+                <h2 style="margin: 0;">Live Results Dashboard</h2>
+                <button class="refresh-btn" onclick="refreshResults()">Refresh Results</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalOutfits">0</div>
+                    <div class="stat-label">Total Outfits</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="totalVotes">0</div>
+                    <div class="stat-label">Total Votes</div>
+                </div>
+            </div>
+
+            <div class="results-container" id="resultsContainer">
+                <div class="empty-state">No votes yet. Be the first to vote!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Persistent storage keys
+        const OUTFITS_KEY = 'outfit_contest_outfits';
+        const VOTES_KEY   = 'outfit_contest_votes';
+
+        function safeGet(key) {
+            try {
+                return JSON.parse(localStorage.getItem(key) || '[]');
+            } catch (e) {
+                console.error('localStorage read error', e);
+                return [];
+            }
+        }
+
+        function safeSet(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {
+                console.error('localStorage write error', e);
+            }
+        }
+
+        function getOutfits() {
+            return safeGet(OUTFITS_KEY);
+        }
+
+        function getVotes() {
+            return safeGet(VOTES_KEY);
+        }
+
+        // Register outfit
+        const registrationForm = document.getElementById('registrationForm');
+        if (registrationForm) {
+            registrationForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const voterName  = document.getElementById('voterName').value.trim();
+                const outfitTitle = document.getElementById('outfitTitle').value.trim();
+
+                if (!voterName || !outfitTitle) return;
+
+                const outfits = getOutfits();
+                if (outfits.length >= 40) {
+                    alert('Maximum 40 outfits reached');
+                    return;
+                }
+
+                const outfit = {
+                    id: Date.now().toString(),
+                    name: voterName,
+                    title: outfitTitle
+                };
+
+                outfits.push(outfit);
+                safeSet(OUTFITS_KEY, outfits);
+
+                const successMsg = document.getElementById('registrationSuccess');
+                if (successMsg) {
+                    successMsg.classList.add('show');
+                    setTimeout(() => successMsg.classList.remove('show'), 3000);
+                }
+
+                this.reset();
+                renderVotingOptions();
+                updateDashboard();
+            });
+        }
+
+        // Render voting options
+        function renderVotingOptions() {
+            const outfits   = getOutfits();
+            const container = document.getElementById('outfitsList');
+
+            if (!container) return;
+
+            if (outfits.length === 0) {
+                container.innerHTML = '<div class="empty-state">No outfits registered yet</div>';
+                document.getElementById('voteBtn').disabled = true;
+                return;
+            }
+
+            container.innerHTML = outfits.map(outfit => `
+                <div class="outfit-option">
+                    <label>
+                        <input type="radio" name="outfit" value="${outfit.id}" style="cursor: pointer;">
+                        <strong>${outfit.name}</strong> - ${outfit.title}
+                    </label>
+                </div>
+            `).join('');
+
+            document.getElementById('voteBtn').disabled = false;
+
+            document.querySelectorAll('.outfit-option').forEach(option => {
+                option.addEventListener('click', function () {
+                    document.querySelectorAll('.outfit-option').forEach(o => o.classList.remove('selected'));
+                    this.classList.add('selected');
+                    this.querySelector('input[type="radio"]').checked = true;
+                });
+            });
+        }
+
+        // Submit vote
+        const votingForm = document.getElementById('votingForm');
+        if (votingForm) {
+            votingForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const selectedOutfit = document.querySelector('input[name="outfit"]:checked');
+                if (!selectedOutfit) {
+                    alert('Please select an outfit');
+                    return;
+                }
+
+                const votes = getVotes();
+                const vote = {
+                    id: Date.now().toString(),
+                    outfitId: selectedOutfit.value,
+                    timestamp: new Date().toISOString()
+                };
+
+                votes.push(vote);
+                safeSet(VOTES_KEY, votes);
+
+                const successMsg = document.getElementById('votingSuccess');
+                if (successMsg) {
+                    successMsg.classList.add('show');
+                    setTimeout(() => successMsg.classList.remove('show'), 3000);
+                }
+
+                this.reset();
+                document.querySelectorAll('.outfit-option').forEach(o => o.classList.remove('selected'));
+
+                updateDashboard();
+            });
+        }
+
+        // Dashboard
+        function updateDashboard() {
+            const outfits = getOutfits();
+            const votes   = getVotes();
+
+            document.getElementById('totalOutfits').textContent = outfits.length;
+            document.getElementById('totalVotes').textContent   = votes.length;
+
+            const voteCounts = {};
+            outfits.forEach(o => {
+                voteCounts[o.id] = votes.filter(v => v.outfitId === o.id).length;
+            });
+
+            const sorted = [...outfits].sort((a, b) => (voteCounts[b.id] || 0) - (voteCounts[a.id] || 0));
+
+            const container = document.getElementById('resultsContainer');
+            if (!container) return;
+
+            if (sorted.length === 0) {
+                container.innerHTML = '<div class="empty-state">No outfits registered yet</div>';
+                return;
+            }
+
+            const maxVotes = Math.max(...Object.values(voteCounts), 1);
+
+            container.innerHTML = sorted.map(outfit => {
+                const count      = voteCounts[outfit.id] || 0;
+                const percentage = Math.round((count / maxVotes) * 100);
+                return `
+                    <div class="result-item">
+                        <div class="result-header">
+                            <div class="outfit-name">${outfit.name} - ${outfit.title}</div>
+                            <div class="vote-count">${count}</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${percentage}%">
+                                ${percentage > 10 ? percentage + '%' : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function refreshResults() {
+            updateDashboard();
+        }
+
+        window.addEventListener('load', function () {
+            renderVotingOptions();
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>
